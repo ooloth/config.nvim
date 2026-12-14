@@ -48,4 +48,9 @@ M.require_all_files_in_config_directory = function(dir_rel_path)
   return all_plugin_configs_in_directory
 end
 
+---Whether Neovim was started with -d to compare files, as git's difftool and mergetool start it.
+---@param argv string[] the command line, normally vim.v.argv
+---@return boolean
+M.is_diff_run = function(argv) return vim.tbl_contains(argv, '-d') end
+
 return M

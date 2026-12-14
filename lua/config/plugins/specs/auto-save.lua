@@ -4,6 +4,8 @@ return {
   'okuuva/auto-save.nvim',
   version = '*',
   event = { 'InsertLeave', 'TextChanged' }, -- optional for lazy loading on trigger events
+  -- In a diff run, git's mergetool reads a saved MERGED as your resolution, so only :w writes it
+  cond = not require('config.util').is_diff_run(vim.v.argv),
   opts = {
     -- see: https://github.com/okuuva/auto-save.nvim
     condition = function()

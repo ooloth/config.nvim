@@ -22,11 +22,15 @@ return {
     },
   },
   opts = {
-    format_on_save = {
-      timeout_ms = 500,
-      -- Sets lsp_format for every filetype, overriding any lsp_format in a formatters_by_ft entry
-      lsp_format = 'fallback',
-    },
+    -- Not in a diff run, so a merge result holds only the lines you chose (<leader>rf still formats)
+    format_on_save = function()
+      if require('config.util').is_diff_run(vim.v.argv) then return nil end
+      return {
+        timeout_ms = 500,
+        -- Sets lsp_format for every filetype, overriding any lsp_format in a formatters_by_ft entry
+        lsp_format = 'fallback',
+      }
+    end,
     formatters_by_ft = {
       -- "_" applies to filetypes with no entry, or an empty one. trim_whitespace counts as a
       -- formatter, so the LSP fallback never runs for them. A language formatted by its LSP needs

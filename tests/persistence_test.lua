@@ -2,11 +2,12 @@
 --
 -- Run with: nvim --clean --headless -l tests/persistence_test.lua
 --
--- This runs headless, so it checks the headless half only: vim.v.argv is read-only, so a test
--- can't see the spec as a Neovim with a UI would.
+-- This runs headless, so it checks the headless case only: vim.v.argv is read-only, so a test
+-- can't see the spec as a diff run or a Neovim with a UI would. tests/diff_run_test.lua checks
+-- how a diff run is recognised.
 
 local repo = vim.fn.fnamemodify(debug.getinfo(1, 'S').source:sub(2), ':p:h:h')
-package.path = repo .. '/lua/?.lua;' .. package.path
+package.path = repo .. '/lua/?.lua;' .. repo .. '/lua/?/init.lua;' .. package.path
 
 local spec = require('config.plugins.specs.persistence')
 
