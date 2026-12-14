@@ -19,8 +19,7 @@ at the edge. `tests/colors_test.lua` checks that normal windows and floats, incl
 terminals and the lazygit popup, have no background of their own, so they show the terminal's.
 `tests/persistence_test.lua` checks that headless Neovim never loads persistence.nvim, so a scripted
 run can't restore or overwrite a saved session. `tests/diff_run_test.lua` checks that a Neovim
-started with `-d`, as git's difftool and mergetool start it, is told apart from any other, so
-session restore, auto-save and format-on-save stay off in a diff.
+started with `-d`, as git's difftool and mergetool start it, is told apart from any other.
 
 The navigation and colors tests load installed plugins from `~/.local/share/nvim-ide/lazy/`, so open Neovim with
 `NVIM_APPNAME=nvim-ide` once before running them on a new machine.
